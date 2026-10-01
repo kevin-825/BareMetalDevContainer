@@ -25,7 +25,7 @@ FROM ubuntu:14.04
 
 LABEL maintainer="kevin@riscv.dev"
 ENV DEBIAN_FRONTEND=noninteractive
-
+ARG WGET_ARGS="-q --show-progress --progress=bar:force:noscroll"
 # Essential Mirror Fix for Ubuntu 14.04
 RUN <<EOF
     rm -rf /etc/apt/sources.list.d/*
@@ -54,7 +54,7 @@ RUN <<EOF
 
     # Install yq (using static binary side-load logic)
     ARCH=$(dpkg --print-architecture)
-    wget "https://github.com/mikefarah/yq/releases/download/v4.40.5/yq_linux_${ARCH}" -O /usr/bin/yq
+    wget ${WGET_ARGS} "https://github.com/mikefarah/yq/releases/download/v4.40.5/yq_linux_${ARCH}" -O /usr/bin/yq
     chmod +x /usr/bin/yq
 
     # Install repo utility

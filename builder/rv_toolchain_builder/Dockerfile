@@ -36,7 +36,7 @@ FROM ubuntu:26.04
 
 LABEL maintainer="kevin@riscv.dev"
 ENV DEBIAN_FRONTEND=noninteractive
-
+ARG WGET_ARGS="-q --show-progress --progress=bar:force:noscroll"
 # Install system dependencies
 RUN <<EOF
         set -e
@@ -69,7 +69,7 @@ RUN <<EOF
       
     # Install yq for YAML processing
     ARCH=$(dpkg --print-architecture)
-    wget "https://github.com/mikefarah/yq/releases/latest/download/yq_linux_${ARCH}" -O /usr/bin/yq
+    wget ${WGET_ARGS} "https://github.com/mikefarah/yq/releases/latest/download/yq_linux_${ARCH}" -O /usr/bin/yq
     chmod +x /usr/bin/yq
     # Clean up APT cache to reduce image size
     rm -rf /var/lib/apt/lists/*

@@ -36,7 +36,7 @@ FROM ubuntu:26.04
 
 LABEL maintainer="kevin@riscv.dev"
 ENV DEBIAN_FRONTEND=noninteractive
-
+ARG WGET_ARGS="-q --show-progress --progress=bar:force:noscroll"
 # Install system dependencies
 # -------------------------------------------------------
 # Base + Embedded Development Dependencies
@@ -73,7 +73,7 @@ RUN <<EOF
 
     # Install yq for YAML processing
     ARCH=$(dpkg --print-architecture)
-    wget "https://github.com/mikefarah/yq/releases/latest/download/yq_linux_${ARCH}" -O /usr/bin/yq
+    wget ${WGET_ARGS} "https://github.com/mikefarah/yq/releases/latest/download/yq_linux_${ARCH}" -O /usr/bin/yq
     chmod +x /usr/bin/yq
 
     # Install repo utility required by Lab [cite: 55-56]

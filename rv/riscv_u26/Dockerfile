@@ -36,7 +36,7 @@ FROM ubuntu:26.04
 
 LABEL maintainer="kevin@riscv.dev"
 ENV DEBIAN_FRONTEND=noninteractive
-
+ARG WGET_ARGS="-q --show-progress --progress=bar:force:noscroll"
 # Install system dependencies
 # -------------------------------------------------------
 # Base + Embedded Development Dependencies
@@ -63,6 +63,9 @@ RUN <<EOF
       apt-get install -y --no-install-recommends \
           libjpeg8 libepoxy0 libgtk-3-0 libgdk-pixbuf-2.0-0 libcairo2 libx11-6 libsdl2-2.0-0 libsndio-dev
 
+      # Fix for Buildroot uutils install bug
+      update-alternatives --install /usr/bin/install install /usr/bin/gnuinstall 100
+
     # Configure locales
     locale-gen en_US.UTF-8
     update-locale LANG=en_US.UTF-8
@@ -70,7 +73,7 @@ RUN <<EOF
       
     # Install yq for YAML processing
     ARCH=$(dpkg --print-architecture)
-    wget "https://github.com/mikefarah/yq/releases/latest/download/yq_linux_${ARCH}" -O /usr/bin/yq
+    wget ${WGET_ARGS} "https://github.com/mikefarah/yq/releases/latest/download/yq_linux_${ARCH}" -O /usr/bin/yq
     chmod +x /usr/bin/yq
     # Clean up APT cache to reduce image size
     rm -rf /var/lib/apt/lists/*
